@@ -5,8 +5,17 @@ export async function proxy(request: NextRequest) {
   return updateSession(request);
 }
 
+// Refresh Supabase sessions only on routes that use authentication.
+// Public pages and Next.js assets stay independent of the auth service.
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/admin/:path*",
+    "/dashboard/:path*",
+    "/brand/:path*",
+    "/bsc/:path*",
+    "/api/:path*",
+    "/login",
+    "/register",
+    "/auth/:path*",
   ],
 };
